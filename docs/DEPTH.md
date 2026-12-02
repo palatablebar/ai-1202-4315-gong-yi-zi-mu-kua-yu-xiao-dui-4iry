@@ -10,7 +10,7 @@
 | M2 | 在线发布 | 事务提交当前索引、词典与授权指纹。撤回与收紧授权跨回滚保留。 | `src/captionvol/translation_versions/service.py`、`src/captionvol/translation_versions/reconcile.py` | `tests/test_edition.py` |
 | M3 | 查询理解 | 按生效窗口解读词典，以原文字符区间提供改写证据。 | `src/captionvol/language_bridge/service.py`、`src/captionvol/language_bridge/rewrite.py` | `tests/test_query.py` |
 | M4 | 多路检索 | 先检验可见范围，再融合文本倒排与第二条检索路径。 | `src/captionvol/cue_search/service.py`、`src/captionvol/cue_search/postings.py` | `tests/test_recall.py` |
-| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/captionvol/language_clearance/service.py`、`src/captionvol/language_clearance/clearance_rules.py` | `tests/test_policy.py` |
+| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值；按平滑完校率对可认领名单重排。 | `src/captionvol/language_clearance/service.py`、`src/captionvol/language_clearance/clearance_rules.py` | `tests/test_policy.py`、`tests/test_feedback_rerank.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/captionvol/credit_reviews/service.py`、`src/captionvol/credit_reviews/fold.py` | `tests/test_events.py` |
 | M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/captionvol/revision_claim/service.py`、`src/captionvol/revision_claim/present.py` | `tests/test_receipt.py` |
 

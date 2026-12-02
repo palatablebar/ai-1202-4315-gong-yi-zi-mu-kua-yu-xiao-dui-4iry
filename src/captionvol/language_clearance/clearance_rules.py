@@ -4,6 +4,43 @@ from itertools import pairwise
 from .contracts import allow, refuse
 
 
+PRIOR_COMPLETIONS = 2.0
+PRIOR_SHORTFALLS = 2.0
+NEUTRAL_COMPLETION = PRIOR_COMPLETIONS / (PRIOR_COMPLETIONS + PRIOR_SHORTFALLS)
+
+
+def completion_outlook(signal):
+    """Smoothed completion rate from exposure/outcome feedback, or None.
+
+    Distinct exposure receipts are the opportunities; a successful outcome
+    counts only when its receipt was exposed. Additive smoothing keeps hot
+    listings from winning on raw completion counts and keeps small samples
+    from looking perfect. None means the listing has no usable feedback.
+    """
+    if signal is None:
+        return None
+    shown = {item['receipt'] for item in signal.exposure}
+    if not shown:
+        return None
+    finished = {item['receipt'] for item in signal.outcome if item.get('success') is True}
+    completed = len(shown & finished)
+    score = (completed + PRIOR_COMPLETIONS) / (len(shown) + PRIOR_COMPLETIONS + PRIOR_SHORTFALLS)
+    return {'exposures': len(shown), 'completions': completed, 'score': round(score, 6)}
+
+
+def rank_offerings(offerings):
+    """Re-rank by completion feedback; without any usable feedback keep the base order."""
+    if not any(result.details['completion'] for result in offerings):
+        return sorted(offerings, key=lambda result: (-result.value, result.hit.row['key']))
+
+    def ordering(result):
+        outlook = result.details['completion']
+        score = NEUTRAL_COMPLETION if outlook is None else outlook['score']
+        return (-score, -result.value, result.hit.row['key'])
+
+    return sorted(offerings, key=ordering)
+
+
 def durations(timecodes):
     if not timecodes or len(timecodes) % 2:
         return None
@@ -43,8 +80,9 @@ def evaluate(hits, bidder, frame, states, intent):
             continue
         dense = sum(length)/len(length)
         offerings.append(allow(hit, 'CHAIN_READY', sum(length)+hit.score, languages=path, cue_seconds=sum(length),
-                               average_cue_length=dense, credits=assignment['credits']))
-    return sorted(offerings, key=lambda result: (-result.value, result.hit.row['key'])) + unavailable
+                               average_cue_length=dense, credits=assignment['credits'],
+                               completion=completion_outlook(lock)))
+    return rank_offerings(offerings) + unavailable
 
 
 
