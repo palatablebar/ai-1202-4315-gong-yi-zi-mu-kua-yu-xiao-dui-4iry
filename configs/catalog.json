@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "credits": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "cue_bounds": {
+      "kind": "numbers"
+    },
+    "previous_lang": {
+      "kind": "text"
+    },
+    "reviewers": {
+      "kind": "words"
+    },
+    "source_lang": {
+      "kind": "text"
+    },
+    "target_lang": {
+      "kind": "text"
+    }
+  },
+  "market": "caption",
+  "title": "公益字幕跨语校对"
+}

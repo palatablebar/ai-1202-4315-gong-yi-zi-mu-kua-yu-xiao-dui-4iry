@@ -1,0 +1,426 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {},
+      "event": "service-change",
+      "kind": "block",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "字幕 复校",
+      "term": "proofread"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "字幕 复校 复核",
+      "term": "proofread"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "英粤接力复校复核",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "字幕",
+          "复校",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "CHAIN_READY"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "英粤接力复校",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "法语字幕复校只处理时间轴起止，片尾署名审批未完。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 0,
+          "cue_bounds": [
+            2,
+            88
+          ],
+          "previous_lang": "en",
+          "reviewers": [
+            "timing"
+          ],
+          "source_lang": "fr",
+          "target_lang": "zh"
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "法语时间轴核校",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "英粤接力复校待生效",
+        "market": "caption",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "法语字幕复校只处理时间轴起止，片尾署名审批未完。",
+        "closes": 1796176740,
+        "fields": {
+          "credits": 0,
+          "cue_bounds": [
+            2,
+            88
+          ],
+          "previous_lang": "en",
+          "reviewers": [
+            "timing"
+          ],
+          "source_lang": "fr",
+          "target_lang": "zh"
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "法语时间轴核校旧档",
+        "market": "caption",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 0,
+          "cue_bounds": [
+            2,
+            88
+          ],
+          "previous_lang": "en",
+          "reviewers": [
+            "timing"
+          ],
+          "source_lang": "fr",
+          "target_lang": "zh"
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "英粤接力复校",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "英粤接力复校",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "公益短片字幕复校包含英文听写、粤语语气和时间轴校对，审校签名随最终稿留存。",
+        "closes": 1796205600,
+        "fields": {
+          "credits": 1,
+          "cue_bounds": [
+            6,
+            31,
+            38,
+            60
+          ],
+          "previous_lang": "zh",
+          "reviewers": [
+            "transcript",
+            "timing"
+          ],
+          "source_lang": "en",
+          "target_lang": "yue"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "caption",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "字幕",
+          "复校"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "available": [
+        "transcript",
+        "timing"
+      ],
+      "min_seconds": 20,
+      "require_credit": true,
+      "source_lang": "en",
+      "target_lang": "yue"
+    },
+    "limit": 6,
+    "query": "找 proofread",
+    "request": "replay-normal"
+  }
+}
